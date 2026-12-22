@@ -1,39 +1,40 @@
-
-import type { Metadata } from "next";
-import {Geist, Geist_Mono, Poppins} from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import localFont from "next/font/local";
+import Link from "next/link";
+import { HandShapes } from "@/components/Hand";
+import { WhoProvider } from "@/components/Who";
+import { me } from "@/lib/me";
 import "./globals.css";
 
-const poppins = Poppins({
-  subsets: ["latin"],
-    weight: ['400', '500', '600', '700'],
-    variable: '--font-poppins',
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+const face = localFont({ src: "./fonts/Ysabeau.woff2", weight: "1 1000", variable: "--face" });
 
 export const metadata: Metadata = {
-  title: "EventUp",
-  description: "EventUp is a platform for creating and managing events.",
-    icons:{
-    icon: "/assets/icons/logo.png",
-    }
+  metadataBase: new URL("https://eventup-frontend.vercel.app"),
+  title: { default: "EventUp, what's on from sunset to sunrise", template: "%s | EventUp" },
+  description: "Find something to go to tonight, and join in with live polls and questions while you're there.",
 };
+export const viewport: Viewport = { themeColor: "#0a0e22" };
 
-export default function RootLayout({
-                                     children,
-                                   }: {
-  children: React.ReactNode;
-}) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  // The pages say what is wrong if the database can't be reached. The frame around them still shows.
+  const who = await me().catch(() => null);
   return (
-      <html lang="en">
-      <body className={`${poppins.variable} ${poppins.variable} antialiased`}>
-
-          {children}
-
+    <html lang="en" data-scroll-behavior="smooth" className={face.variable}>
+      <body>
+        <HandShapes />
+        <a className="skip" href="#main">Skip to content</a>
+        <WhoProvider who={who}>
+          <header className="header">
+            <nav aria-label="Main">
+              <Link href="/#dates">By date</Link>
+              <Link href="/new">Add an event</Link>
+              {who ? <Link href="/you">{who.name}</Link> : <Link href="/sign-in">Sign in</Link>}
+            </nav>
+            <Link className="brand" href="/" aria-label="EventUp, home">EventUp</Link>
+          </header>
+          <main id="main">{children}</main>
+        </WhoProvider>
       </body>
-      </html>
+    </html>
   );
 }

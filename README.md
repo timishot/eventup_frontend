@@ -1,37 +1,47 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# EventUp
 
-## Getting Started
+What's on, from sunset to sunrise. Find something to go to, and join in with live polls and questions while you're there.
 
-First, run the development server:
+The home page is one night. Scrolling moves the hour, the light and the photos together. The colours of the sky are in `lib/sky.ts`.
+
+- **Going to something** only takes a name. Running something takes an email and password.
+- **The room** on each event's page has polls and questions that update every few seconds. Each vote is a raised hand.
+- **The big screen** (`/e/<event>/screen`) shows the open poll and a QR code, for a projector.
+
+## Run it
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+It opens on http://localhost:3004 and keeps everything in `data/eventup.sqlite`. Six example events are added the first time. They come round again every four weeks.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Put it online
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+It needs one thing: a [Turso](https://turso.tech) database, set with `TURSO_DATABASE_URL` and `TURSO_AUTH_TOKEN`.
 
-## Learn More
+## Good to know
 
-To learn more about Next.js, take a look at the following resources:
+- Rules such as "one vote each", "only the host can close a poll" and "no more people than places" are part of the database commands in `app/actions.ts`, so they hold however a request is made.
+- Emails aren't checked by sending a message, and there is no "forgot my password" yet. Both need an email service.
+- Tickets with a price are paid at the door. No payments are taken.
+- People choose from the photos in `public/photos` when they add an event. Uploading their own needs a file store.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Photos
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+All from [Unsplash](https://unsplash.com/license), free to use. Two were made a little brighter, and the bridge a little darker.
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
-# eventup_frontend
+- `sunset` by Namnso Ukpanah, https://unsplash.com/photos/6UqJTfoXIq8
+- `drums` by Ayoola Salako, https://unsplash.com/photos/-CbZOW9jowM
+- `stage` by Gbenga Onalaja, https://unsplash.com/photos/JONgZr78x-U
+- `cook` by Evgeniy Smersh, https://unsplash.com/photos/FDmkugolVAA
+- `grill` by Iulian Aghei, https://unsplash.com/photos/q_xW-2ICvfA
+- `screens` by Mohammad Rahmani, https://unsplash.com/photos/_Fx34KeqIEw
+- `headphones` by Jefferson Santos, https://unsplash.com/photos/9SoCnyQmkzI
+- `pots` by Nijwam Swargiary, https://unsplash.com/photos/2fU3jL_m0KQ
+- `clay` by Anne Nygård, https://unsplash.com/photos/r_b9KWGWOo0
+- `bridge` by Ben Iwara, https://unsplash.com/photos/ri22VY7Cm8U
+- `runner` by Scott Moon, https://unsplash.com/photos/dirjFXPH6qw
+- `mic` by Matthias Wagner, https://unsplash.com/photos/QrqeusbpFMM
+- `room` by Kane Reinholdtsen, https://unsplash.com/photos/LETdkk7wHQk
